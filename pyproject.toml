@@ -1,2 +1,15 @@
+[project]
+name = "adult-income-prediction"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "joblib"
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
