@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INCOME AI | Adult Income Prediction</title>
+  <meta name="description" content="Estimate an income category from demographic and employment information using machine learning.">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <link rel="icon" href="/static/assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true"><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3 15 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 11-9 11z"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9a3 3 0 0 1-4-4l9-9z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5.5a3.5 3.5 0 0 1 0 7M18 14c3 1 4 3 4 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/></symbol></svg>
+
+  <!-- Page loader -->
+  <div class="loader" id="loader" aria-hidden="true"><span class="loader-gem"></span></div>
+
+  <!-- Navbar -->
+  <header class="nav glass">
+    <a class="brand" href="#home"><span class="brand-gem"></span>INCOME AI</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#predict">Predict</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/jeet-jana" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/jeet-jana-7ba231386/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <h1>Understand Your Income Potential.</h1>
+        <p class="lead">An intelligent machine learning system that estimates income categories using demographic and employment-related information.</p>
+        <a class="btn btn-glass" href="#predict">Explore Prediction</a>
+        <div class="ml-info glass tilt">
+          <h2>How the estimate is made</h2>
+          <p>Your answers go to a trained classification model, which sorts the profile into one of two groups: income of at most 50K, or above 50K.</p>
+        </div>
+      </div>
+
+      <!-- Decorative 3D glass composition -->
+      <div class="hero-art" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="slab slab-back"></div>
+        <div class="slab slab-main"></div>
+        <div class="pane glass">
+          <span class="pane-label">Model output classes</span>
+          <span class="pane-class">&le;50K</span>
+          <span class="pane-class">&gt;50K</span>
+        </div>
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+      </div>
+    </section>
+
+    <!-- Prediction form -->
+    <section class="section" id="predict">
+      <div class="section-head reveal">
+        <h2>Predict Income</h2>
+        <p>Fill in every field. Nothing is estimated until your prediction service replies.</p>
+      </div>
+
+      <form class="form glass reveal" id="predictForm" novalidate>
+        <fieldset id="formFields">
+          <legend class="sr-only">Profile details</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="age"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>Age</label>
+              <input type="number" id="age" name="age" min="17" max="90" step="1" inputmode="numeric" placeholder="e.g. 39" required aria-describedby="age-error">
+              <p class="field-error" id="age-error"></p>
+            </div>
+            <div class="field">
+              <label for="workclass"><svg class="icon" aria-hidden="true"><use href="#i-case"></use></svg>Workclass</label>
+              <select id="workclass" name="workclass" required aria-describedby="workclass-error">
+                <option value="" selected disabled>Select one</option>
+                <option value="Private">Private</option>
+                <option value="goverment">Government</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error" id="workclass-error"></p>
+            </div>
+            <div class="field">
+              <label for="education"><svg class="icon" aria-hidden="true"><use href="#i-cap"></use></svg>Education</label>
+              <select id="education" name="education" required aria-describedby="education-error">
+                <option value="" selected disabled>Select one</option>
+                <option value="Preschool">Preschool</option>
+                <option value="1st-4th">1st-4th</option>
+                <option value="5th-6th">5th-6th</option>
+                <option value="7th-8th">7th-8th</option>
+                <option value="9th">9th</option>
+                <option value="10th">10th</option>
+                <option value="11th">11th</option>
+                <option value="12th">12th</option>
+                <option value="HS-grad">HS-grad</option>
+                <option value="Some-college">Some-college</option>
+                <option value="Assoc-voc">Assoc-voc</option>
+                <option value="Assoc-acdm">Assoc-acdm</option>
+                <option value="Bachelors">Bachelors</option>
+                <option value="Masters">Masters</option>
+                <option value="Prof-school">Prof-school</option>
+                <option value="Doctorate">Doctorate</option>
+              </select>
+              <p class="field-error" id="education-error"></p>
+            </div>
+            <div class="field">
+              <label for="marital_status"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>Marital status</label>
+              <select id="marital_status" name="marital_status" required aria-describedby="marital_status-error">
+                <option value="" selected disabled>Select one</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Never-married">Never-married</option>
+                <option value="other">Other</option>
+              </select>
+              <p class="field-error" id="marital_status-error"></p>
+            </div>
+            <div class="field">
+              <label for="occupation"><svg class="icon" aria-hidden="true"><use href="#i-tool"></use></svg>Occupation</label>
+              <select id="occupation" name="occupation" required aria-describedby="occupation-error">
+                <option value="" selected disabled>Select one</option>
+                <option value="Tech-support">Tech-support</option>
+                <option value="Craft-repair">Craft-repair</option>
+                <option value="Other-service">Other-service</option>
+                <option value="Sales">Sales</option>
+                <option value="Exec-managerial">Exec-managerial</option>
+                <option value="Prof-specialty">Prof-specialty</option>
+                <option value="Handlers-cleaners">Handlers-cleaners</option>
+                <option value="Machine-op-inspct">Machine-op-inspct</option>
+                <option value="Adm-clerical">Adm-clerical</option>
+                <option value="Farming-fishing">Farming-fishing</option>
+                <option value="Transport-moving">Transport-moving</option>
+                <option value="Priv-house-serv">Priv-house-serv</option>
+                <option value="Protective-serv">Protective-serv</option>
+                <option value="Armed-Forces">Armed-Forces</option>
+              </select>
+              <p class="field-error" id="occupation-error"></p>
+            </div>
+            <div class="field">
+              <label for="sex"><svg class="icon" aria-hidden="true"><use href="#i-people"></use></svg>Sex</label>
+              <select id="sex" name="sex" required aria-describedby="sex-error">
+                <option value="" selected disabled>Select one</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <p class="field-error" id="sex-error"></p>
+            </div>
+            <div class="field">
+              <label for="hours_per_week"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Hours per week</label>
+              <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="99" step="1" inputmode="numeric" placeholder="e.g. 40" required aria-describedby="hours_per_week-error">
+              <p class="field-error" id="hours_per_week-error"></p>
+            </div>
+          </div>
+
+          <div class="capital">
+            <p class="capital-question" id="capitalQuestion">Do you have any capital gains or capital losses to report?</p>
+            <div class="segmented" role="radiogroup" aria-labelledby="capitalQuestion">
+              <label><input type="radio" name="has_capital" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="has_capital" value="no" checked><span>No</span></label>
+            </div>
+            <div class="capital-extra" id="capitalExtra" inert>
+              <div class="capital-inner">
+                <div class="grid">
+                  <div class="field">
+              <label for="capital_gain"><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg>Capital gain</label>
+              <input type="number" id="capital_gain" name="capital_gain" min="0" max="99999" step="1" inputmode="numeric" placeholder="Enter 0 if none" required aria-describedby="capital_gain-error" value="0">
+              <p class="field-error" id="capital_gain-error"></p>
+            </div>
+                  <div class="field">
+              <label for="capital_loss"><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg>Capital loss</label>
+              <input type="number" id="capital_loss" name="capital_loss" min="0" max="99999" step="1" inputmode="numeric" placeholder="Enter 0 if none" required aria-describedby="capital_loss-error" value="0">
+              <p class="field-error" id="capital_loss-error"></p>
+            </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-orange" id="submitBtn"><span class="spinner" aria-hidden="true"></span><span class="btn-text">Predict Income</span></button>
+        </fieldset>
+      </form>
+
+      <!-- Loading and error states -->
+      <div class="status glass" id="loadingState" role="status" hidden>
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p>Waiting for the prediction service&hellip;</p>
+      </div>
+      <div class="status status-error glass" id="errorState" role="alert" tabindex="-1" hidden>
+        <h3>No prediction returned</h3>
+        <p id="errorMessage"></p>
+        <button type="button" class="btn btn-glass" id="retryBtn">Try Again</button>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <h2>About the prediction</h2>
+      </div>
+      <div class="about-grid reveal">
+        <article class="glass about-card about-wide tilt">
+          <h3>What it is</h3>
+          <p>Adult Income Prediction is a classification problem: given facts about an adult, estimate whether yearly income is at most 50K or above 50K.</p>
+        </article>
+        <article class="glass about-card tilt">
+          <h3>How machine learning is used</h3>
+          <p>A model learns patterns from labelled historical records, then applies those patterns to the details you enter.</p>
+        </article>
+        <article class="glass about-card tilt">
+          <h3>What it looks at</h3>
+          <p>Demographic and employment inputs such as age, education, occupation, weekly hours and capital gains or losses.</p>
+        </article>
+        <article class="glass about-card about-wide tilt">
+          <h3>What it is not</h3>
+          <p>A prediction is a statistical estimate, not a guaranteed financial outcome. It can be wrong and can reflect biases in the training data, so do not use it to make decisions about people.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Result (shown only after a real API response) -->
+    <section class="section result-section" id="result" hidden>
+      <div class="result-card" id="resultCard" tabindex="-1" aria-live="polite">
+        <h2>Predicted income category</h2>
+        <p class="result-value" id="resultValue"></p>
+        <p class="result-text" id="resultText"></p>
+        <p class="result-note">This is a model estimate, not a guarantee.</p>
+        <button type="button" class="btn btn-light" id="againBtn">Predict Again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>INCOME AI, built by Jeet Jana</p>
+    <p><a href="https://github.com/jeet-jana" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/jeet-jana-7ba231386/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+  </footer>
+
+  <noscript><p class="noscript">Please enable JavaScript to request a prediction.</p></noscript>
+  <script src="/static/script.js" defer></script>
+</body>
+</html>
